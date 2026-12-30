@@ -15,7 +15,7 @@ export class Paciente {
       throw erro;
     }
 
-    if (!this.cpf || this.cpf.trim().length !== 11) {
+    if (!this.cpf || this.cpf.trim().replace(/\D/g, "").length !== 11) {
       const erro = new Error("cpf inválido.");
       erro.status = 400;
 
