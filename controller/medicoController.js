@@ -32,8 +32,8 @@ export async function criarMedico(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -105,8 +105,8 @@ export async function editarMedico(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -130,7 +130,7 @@ export async function excluirMedico(req, res) {
     console.error(erro);
 
     return res.status(500).json({
-      mensagem: "Médico não encontrado.",
+      mensagem: "Erro interno do servidor.",
     });
   }
 }

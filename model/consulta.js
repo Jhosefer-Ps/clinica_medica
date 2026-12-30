@@ -10,13 +10,17 @@ export class Consulta {
 
   validar() {
     if (!this.data_consulta) {
-      throw new Error(
-        "Deve ser preenchida, a formataão deve ser ''AAAA/MM/DD'' .",
-      );
+      const erro = new Error("Data de consulta invalida");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (!["Agendada", "Concluída", "Cancelada"].includes(this.#status)) {
-      throw new Error("Status inválido.");
+      const erro = new Error("status invalido");
+      erro.status = 400;
+
+      throw erro;
     }
   }
 

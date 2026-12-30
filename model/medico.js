@@ -8,19 +8,31 @@ export class Medico {
 
   validar() {
     if (!this.nome || this.nome.trim().length < 3) {
-      throw new Error("O nome deve conter mais de 3 caracteres.");
+      const erro = new Error("nome invalido");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (!this.crm || this.crm.trim().length !== 20) {
-      throw new Error("A crm deve conter exatamente 20 caracteres.");
+      const erro = new Error("crm invalido");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (!this.especialidade || this.especialidade.trim().length < 3) {
-      throw new Error("A especialidade deve conter mais de 3 caracteres.");
+      const erro = new Error("especialidade invalido");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (!this.telefone || this.telefone.trim().length !== 11) {
-      throw new Error("O telefone deve conter mais de 11 caracteres.");
+      const erro = new Error("Telefone invalido");
+      erro.status = 400;
+
+      throw erro;
     }
   }
 

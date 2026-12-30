@@ -29,10 +29,10 @@ export async function criarPaciente(req, res) {
       paciente,
     });
   } catch (erro) {
-    console.error(erro);
+    console.error(erro); // mensagem de erro mais detalhada no terminal.
 
-    return res.status(500).json({
-      mensagem: "Erro ao cadastrar paciente.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message, // somente titulo do erro pro cliente.
     });
   }
 }
@@ -65,6 +65,8 @@ export async function buscarPacientePorId(req, res) {
 
     return res.status(200).json(paciente);
   } catch (erro) {
+    console.error(erro);
+
     return res.status(500).json({
       mensagem: "Erro interno no servidor.",
     });
@@ -80,12 +82,13 @@ export async function editarPaciente(req, res) {
         mensagem: "Obrigatório preencher nome, cpf, email e data_nascimento.",
       });
     }
+    const id = Number(req.params.id);
+    Paciente.validarId(id);
 
     const paciente = new Paciente(nome, cpf, telefone, email, data_nascimento);
-
     paciente.validar();
 
-    const linhas_afetadas = await atualizarPaciente(paciente, req.params.id);
+    const linhas_afetadas = await atualizarPaciente(paciente, id);
 
     if (linhas_afetadas === 0) {
       return res.status(404).json({
@@ -98,8 +101,8 @@ export async function editarPaciente(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -124,8 +127,8 @@ export async function excluirPaciente(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
