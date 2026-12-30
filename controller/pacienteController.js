@@ -51,7 +51,11 @@ export async function listarTodosPacientes(req, res) {
 
 export async function buscarPacientePorId(req, res) {
   try {
-    const paciente = await listarPacienteId(req.params.id);
+    const id = Number(req.params.body);
+
+    Paciente.validarId(id);
+
+    const paciente = await listarPacienteId(id);
 
     if (!paciente) {
       return res.status(404).json({

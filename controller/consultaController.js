@@ -164,7 +164,7 @@ export async function excluirConsulta(req, res) {
 
     const linhas_afetadas = await deletarConsulta(id);
 
-    if (!linhas_afetadas === 0) {
+    if (linhas_afetadas === 0) {
       return res.status(404).json({
         mensagem: "Consulta não encontrada, verificar o id da consulta.",
       });

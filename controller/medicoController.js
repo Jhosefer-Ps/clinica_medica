@@ -78,7 +78,7 @@ export async function editarMedico(req, res) {
   try {
     const { nome, crm, especialidade, telefone } = req.body;
 
-    if ((!nome, !crm, !especialidade, !telefone)) {
+    if (!nome, !crm, !especialidade, !telefone) {
       return res.status(400).json({
         mensagem:
           "Nome, crm, especialidade e telefone são obrigarórios, certifique-se de preencher todos.",
