@@ -51,7 +51,7 @@ export async function listarTodosPacientes(req, res) {
 
 export async function buscarPacientePorId(req, res) {
   try {
-    const id = Number(req.params.body);
+    const id = Number(req.params.id);
 
     Paciente.validarId(id);
 
