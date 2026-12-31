@@ -4,16 +4,22 @@ export class Paciente {
     this.cpf = cpf;
     this.telefone = telefone;
     this.email = email;
-    this.data_nascimento = data_nascimento;
+    this.data_nascimento = data_nascimento ? new Date(data_nascimento) : null;
   }
 
   validar() {
     if (!this.nome || this.nome.trim().length < 3) {
-      throw new Error("Nome deve conter mais de 3 caracteres.");
+      const erro = new Error("nome Inválido.");
+      erro.status = 400;
+
+      throw erro;
     }
 
-    if (!this.cpf || this.cpf.trim().length !== 11) {
-      throw new Error("Cpf deve conter exatamente 11 caracteres.");
+    if (!this.cpf || this.cpf.trim().replace(/\D/g, "").length !== 11) {
+      const erro = new Error("cpf inválido.");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (
@@ -21,13 +27,21 @@ export class Paciente {
       this.telefone.trim().length > 11 ||
       this.telefone.trim().length < 10
     ) {
-      throw new Error(
-        "O numero de telefone deve conter exatamente 11 ou 10 caracteres.",
-      );
+      const erro = new Error("Telefone invalido");
+      erro.status = 400;
+
+      throw erro;
     }
 
     if (!this.email || this.email.trim().length < 3) {
-      throw new Error("O email deve conter mais de 3 caracteres.");
+      const erro = new Error("email invalido");
+      erro.status = 400;
+
+      throw erro;
+    }
+
+    if (!this.data_nascimento || Number.isNaN(this.data_nascimento.getTime())) {
+      const erro = new Error("Data de nacimento inválidos, preencha com o formato AAAA-MM-DD")
     }
   }
 

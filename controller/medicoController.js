@@ -32,8 +32,8 @@ export async function criarMedico(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -78,7 +78,7 @@ export async function editarMedico(req, res) {
   try {
     const { nome, crm, especialidade, telefone } = req.body;
 
-    if ((!nome, !crm, !especialidade, !telefone)) {
+    if (!nome || !crm || !especialidade || !telefone) {
       return res.status(400).json({
         mensagem:
           "Nome, crm, especialidade e telefone são obrigarórios, certifique-se de preencher todos.",
@@ -93,7 +93,7 @@ export async function editarMedico(req, res) {
 
     medico.validar();
 
-    const linhas_afetadas = await atualizarMedico(medico, id);
+    const linhas_afetadas = await atualizarMedico(id, medico);
 
     if (linhas_afetadas === 0) {
       return res.status(404).json({
@@ -105,8 +105,8 @@ export async function editarMedico(req, res) {
   } catch (erro) {
     console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -130,7 +130,7 @@ export async function excluirMedico(req, res) {
     console.error(erro);
 
     return res.status(500).json({
-      mensagem: "Médico não encontrado.",
+      mensagem: "Erro interno do servidor.",
     });
   }
 }

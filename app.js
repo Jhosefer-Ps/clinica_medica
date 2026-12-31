@@ -7,9 +7,9 @@ import consultaRouter from "./routes/consultaRoutes.js";
 const app = express();
 
 app.use(express.json());
-app.use("/paciente", pacienteRouter);
-app.use("/medico", medicoRouter);
-app.use("/consulta", consultaRouter);
+app.use("/pacientes", pacienteRouter);
+app.use("/medicos", medicoRouter);
+app.use("/consultas", consultaRouter);
 
 async function iniciarServidor() {
   try {

@@ -28,7 +28,7 @@ export async function listarPacienteId(id) {
   return resultado[0];
 }
 
-export async function atualizarPaciente(paciente, id) {
+export async function atualizarPaciente(id, paciente) {
   const sql =
     "UPDATE pacientes SET nome = ?, cpf = ?, telefone = ?, email = ?, data_nascimento = ? WHERE id_paciente = ?";
   const [resultado] = await conexao.execute(sql, [

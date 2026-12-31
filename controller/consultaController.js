@@ -19,7 +19,7 @@ export async function criarConsulta(req, res) {
     if (!data_consulta || !status || !id_paciente || !id_medico) {
       return res.status(400).json({
         mensagem:
-          "Data de consulta, status, id do paciente e do medico são obrigatórios para o cadastro.",
+          "Data de consulta, status, id do paciente e do medico são obrigatórios para o cadastro."
       });
     }
 
@@ -28,13 +28,13 @@ export async function criarConsulta(req, res) {
 
     if (!paciente) {
       return res.status(404).json({
-        mensagem: "paciente não encontrado, verificar id do paciente.",
+        mensagem: "paciente não encontrado, verificar id do paciente."
       });
     }
 
     if (!medico) {
       return res.status(404).json({
-        mensagem: "medico não encontrado, verificar id do medico.",
+        mensagem: "medico não encontrado, verificar id do medico."
       });
     }
 
@@ -54,11 +54,11 @@ export async function criarConsulta(req, res) {
       id,
       consulta,
     });
-  } catch (error) {
-    console.error(error);
+  } catch (erro) {
+    console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message,
     });
   }
 }
@@ -68,9 +68,9 @@ export async function buscarConsultas(req, res) {
     const consultas = await listarConsultas();
 
     return res.status(200).json(consultas);
-  } catch (error) {
+  } catch (erro) {
     return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+      mensagem: "Erro interno do servidor."
     });
   }
 }
@@ -85,16 +85,16 @@ export async function buscarConsultaPorId(req, res) {
 
     if (!consulta) {
       return res.status(404).json({
-        mensagem: "Consulta não encontrada.",
+        mensagem: "Consulta não encontrada."
       });
     }
 
     return res.status(200).json(consulta);
-  } catch (error) {
-    console.error(error);
+  } catch (erro) {
+    console.error(erro);
 
     return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+      mensagem: "Erro interno do servidor."
     });
   }
 }
@@ -111,7 +111,7 @@ export async function editarConsulta(req, res) {
     if (!data_consulta || !status || !id_paciente || !id_medico) {
       return res.status(400).json({
         mensagem:
-          "data da consulta, status da consulta, id do paciente e do medico são obrigatórios!",
+          "data da consulta, status da consulta, id do paciente e do medico são obrigatórios!"
       });
     }
 
@@ -120,13 +120,13 @@ export async function editarConsulta(req, res) {
 
     if (!paciente) {
       return res.status(404).json({
-        mensagem: "paciente não encontrado, verificar id do paciente.",
+        mensagem: "paciente não encontrado, verificar id do paciente."
       });
     }
 
     if (!medico) {
       return res.status(404).json({
-        mensagem: "medico não encontrado, verificar id do medico.",
+        mensagem: "medico não encontrado, verificar id do medico."
       });
     }
 
@@ -137,21 +137,23 @@ export async function editarConsulta(req, res) {
       id_paciente,
       id_medico,
     );
+    
+    consulta.validar();
 
     const linhas_afetadas = await atualizarConsulta(id, consulta);
 
     if (linhas_afetadas === 0) {
       return res.status(404).json({
-        mensagem: "Consulta não encontrada, verificar o id para consulta.",
+        mensagem: "Consulta não encontrada, verificar o id para consulta."
       });
     }
 
     return res.status(200).json(consulta);
-  } catch (error) {
-    console.error(error);
+  } catch (erro) {
+    console.error(erro);
 
-    return res.status(500).json({
-      mensagem: "Erro interno do servidor.",
+    return res.status(erro.status || 500).json({
+      mensagem: erro.message
     });
   }
 }
@@ -164,9 +166,9 @@ export async function excluirConsulta(req, res) {
 
     const linhas_afetadas = await deletarConsulta(id);
 
-    if (!linhas_afetadas === 0) {
+    if (linhas_afetadas === 0) {
       return res.status(404).json({
-        mensagem: "Consulta não encontrada, verificar o id da consulta.",
+        mensagem: "Consulta não encontrada, verificar o id da consulta."
       });
     }
 
@@ -175,7 +177,7 @@ export async function excluirConsulta(req, res) {
     console.error(error);
 
     return res.status(500).json({
-      mensagem: "Erro interno no servidor.",
+      mensagem: "Erro interno no servidor."
     });
   }
 }
