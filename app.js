@@ -16,8 +16,10 @@ async function iniciarServidor() {
     await conexao.execute("SELECT 1");
     console.log("Banco de dados conectado.");
 
-    app.listen(process.env.PORT, () => {
-      console.log("API executando em http://localhost:" + process.env.PORT);
+    const PORT = process.env.PORT || 3000
+
+    app.listen( PORT, () => {
+      console.log("API executando em http://localhost:" + PORT);
     });
   } catch (erro) {
     console.log("Não foi possivel conectar ao banco de dados...");
