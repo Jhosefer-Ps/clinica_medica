@@ -19,6 +19,16 @@ export async function criarMedico(req, res) {
       });
     }
 
+    const medicos = await listarMedicos();
+
+    for (let i = 0; i < medicos.length; i++) {
+      if (medicos[i].crm === crm) {
+        return res.status(409).json({
+          mensagem: `Este CRM esta sendo usado por ${medicos[i].nome}, cujo id é ${medicos[i].id_medico}`,
+        });
+      }
+    }
+
     const medico = new Medico(nome, crm, especialidade, telefone);
 
     medico.validar();
@@ -88,6 +98,16 @@ export async function editarMedico(req, res) {
     const id = Number(req.params.id);
 
     Medico.validarId(id);
+
+    const medicos = await listarMedicos();
+
+    for (let i = 0; i < medicos.length; i++) {
+      if (medicos[i].crm === crm && medicos[i].id_medico !== id) {
+        return res.status(409).json({
+          mensagem: `Este CRM esta sendo usado por ${medicos[i].nome}, cujo id é ${medicos[i].id_medico}`,
+        });
+      }
+    }
 
     const medico = new Medico(nome, crm, especialidade, telefone);
 
