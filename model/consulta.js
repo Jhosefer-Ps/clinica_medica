@@ -1,7 +1,7 @@
 export class Consulta {
   #status;
   constructor(data_consulta, descricao, status, id_paciente, id_medico) {
-    this.data_consulta = new Date(data_consulta);
+    this.data_consulta = data_consulta ? new Date(data_consulta) : null;
     this.descricao = descricao;
     this.#status = status;
     this.id_paciente = id_paciente;
@@ -11,7 +11,7 @@ export class Consulta {
   validar() {
     if (
       !this.data_consulta ||
-      isNaN(this.data_consulta.getTime()) ||
+      Number.isNaN(this.data_consulta.getTime()) ||
       this.data_consulta < new Date("2026-12-14 18:55:00")
     ) {
       const erro = new Error(

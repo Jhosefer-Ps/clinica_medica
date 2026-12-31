@@ -4,7 +4,7 @@ export class Paciente {
     this.cpf = cpf;
     this.telefone = telefone;
     this.email = email;
-    this.data_nascimento = data_nascimento;
+    this.data_nascimento = data_nascimento ? new Date(data_nascimento) : null;
   }
 
   validar() {
@@ -38,6 +38,10 @@ export class Paciente {
       erro.status = 400;
 
       throw erro;
+    }
+
+    if (!this.data_nascimento || Number.isNaN(this.data_nascimento.getTime())) {
+      const erro = new Error("Data de nacimento inválidos, preencha com o formato AAAA-MM-DD")
     }
   }
 
