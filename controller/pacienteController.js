@@ -88,7 +88,7 @@ export async function editarPaciente(req, res) {
     const paciente = new Paciente(nome, cpf, telefone, email, data_nascimento);
     paciente.validar();
 
-    const linhas_afetadas = await atualizarPaciente(paciente, id);
+    const linhas_afetadas = await atualizarPaciente(id, paciente);
 
     if (linhas_afetadas === 0) {
       return res.status(404).json({

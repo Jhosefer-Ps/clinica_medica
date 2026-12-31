@@ -30,7 +30,7 @@ export async function listarMedicoId(id) {
   return resultado[0];
 }
 
-export async function atualizarMedico(medico, id) {
+export async function atualizarMedico(id, medico) {
   const sql =
     "UPDATE medicos SET nome = ?, crm = ?, especialidade = ?, telefone = ? WHERE id_medico = ?";
 

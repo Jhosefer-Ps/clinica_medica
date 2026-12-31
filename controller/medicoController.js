@@ -93,7 +93,7 @@ export async function editarMedico(req, res) {
 
     medico.validar();
 
-    const linhas_afetadas = await atualizarMedico(medico, id);
+    const linhas_afetadas = await atualizarMedico(id, medico);
 
     if (linhas_afetadas === 0) {
       return res.status(404).json({
