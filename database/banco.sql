@@ -28,8 +28,6 @@ create table consultas (
     status_consulta enum('Agendada', 'Concluída', 'Cancelada') not null default 'Agendada',
     fk_id_pacientes int not null,
     fk_id_medicos int not null,
-    foreign key(fk_id_medicos) references medicos(id_medico),
-    foreign key(fk_id_pacientes) references pacientes(id_paciente),
     
     constraint fk_consulta_medico
 		foreign key (fk_id_medicos) references medicos (id_medico)
