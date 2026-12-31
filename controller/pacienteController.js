@@ -18,6 +18,22 @@ export async function criarPaciente(req, res) {
       });
     }
 
+    const pacientes = await listarPacientes();
+
+    for (let i = 0; i < pacientes.length; i++) {
+      if (pacientes[i].cpf === cpf) {
+        return res.status(409).json({
+          mensagem: `O cpf está cadastrado no paciente ${pacientes[i].nome}, cujo nº de id é ${pacientes[i].id_paciente}.`,
+        });
+      }
+
+      if (pacientes[i].email === email) {
+        return res.status(409).json({
+          mensagem: `O email está cadastrado no paciente ${pacientes[i].nome}, cujo nº de id é ${pacientes[i].id_paciente}.`,
+        });
+      }
+    }
+
     const paciente = new Paciente(nome, cpf, telefone, email, data_nascimento);
 
     paciente.validar();
@@ -84,6 +100,22 @@ export async function editarPaciente(req, res) {
     }
     const id = Number(req.params.id);
     Paciente.validarId(id);
+
+    const pacientes = await listarPacientes();
+
+    for (let i = 0; i < pacientes.length; i++) {
+      if (pacientes[i].cpf === cpf && pacientes[i].id_paciente !== id) {
+        return res.status(409).json({
+          mensagem: `O cpf está cadastrado no paciente ${pacientes[i].nome}, cujo nº de id é ${pacientes[i].id_paciente}.`,
+        });
+      }
+
+      if (pacientes[i].email === email && pacientes[i].id_paciente !== id) {
+        return res.status(409).json({
+          mensagem: `O email está cadastrado no paciente ${pacientes[i].nome}, cujo nº de id é ${pacientes[i].id_paciente}.`,
+        });
+      }
+    }
 
     const paciente = new Paciente(nome, cpf, telefone, email, data_nascimento);
     paciente.validar();
