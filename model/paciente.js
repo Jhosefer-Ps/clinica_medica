@@ -41,13 +41,23 @@ export class Paciente {
     }
 
     if (!this.data_nascimento || Number.isNaN(this.data_nascimento.getTime())) {
-      const erro = new Error("Data de nacimento inválidos, preencha com o formato AAAA-MM-DD")
+      const erro = new Error(
+        "Data de nacimento inválidos, preencha com o formato AAAA-MM-DD",
+      );
+      erro.status = 400;
+
+      throw erro;
     }
   }
 
   static validarId(id) {
     if (!Number.isInteger(id) || id <= 0) {
-      throw new Error("ID do paciente deve ser um número inteiro positivo");
+      const erro = new Error(
+        "ID do paciente deve ser um número inteiro positivo",
+      );
+      erro.status = 400;
+
+      throw erro;
     }
   }
 }

@@ -3,6 +3,7 @@ import {
   cadastrarConsulta,
   listarConsultas,
   listarConsultaId,
+  listarConsultasDetalhadas,
   atualizarConsulta,
   deletarConsulta,
 } from "../repository/consultaRepository.js";
@@ -96,6 +97,19 @@ export async function buscarConsultaPorId(req, res) {
     return res.status(500).json({
       mensagem: "Erro interno do servidor."
     });
+  }
+}
+
+export async function buscarConsultasDetalhadas(req, res) {
+  try {
+    const consultas = await listarConsultasDetalhadas();
+
+    return res.status(200).json(consultas);
+  } catch (erro) {
+    
+    return res.status(500).json({
+      mensagem : "Erro interno do servidor."
+    })
   }
 }
 
