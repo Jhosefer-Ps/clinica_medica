@@ -32,7 +32,7 @@ export async function listarConsultaId(id) {
 }
 
 export async function listarConsultasDetalhadas() {
-  const sql = "SELECT c.id_consulta as id, c.data_consulta, c.descricao, c.status_consulta, m.id_medico, m.nome, m.especialidade, p.id_paciente, p.nome FROM consultas c INNER JOIN medicos m ON c.fk_id_medicos = m.id_medico INNER JOIN pacientes p ON c.fk_id_pacientes = p.id_paciente GROUP BY id, c.data_consulta, c.descricao, c.status_consulta, m.id_medico, m.nome, m.especialidade, p.id_paciente, p.nome ORDER BY id asc;";
+  const sql = 'SELECT c.id_consulta as id, c.data_consulta, c.descricao, c.status_consulta, m.id_medico, m.nome as nome_medico, m.especialidade, p.id_paciente, p.nome as nome_paciente FROM consultas c INNER JOIN medicos m ON c.fk_id_medicos = m.id_medico INNER JOIN pacientes p ON c.fk_id_pacientes = p.id_paciente GROUP BY id, c.data_consulta, c.descricao, c.status_consulta, m.id_medico, nome_medico, m.especialidade, p.id_paciente, nome_paciente ORDER BY id asc'
 
   const [resultado] = await conexao.execute(sql);
 
